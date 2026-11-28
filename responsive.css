@@ -1,0 +1,28 @@
+@media (min-width: 1400px) { .sidebar { width: 308px; } .col, .composer, .fineprint { max-width: 800px; } .md { font-size: 16px; } }
+@media (min-width: 861px) and (max-width: 1100px) { .sidebar { width: 262px; } }
+@media (max-width: 860px) {
+  .only-mobile { display: grid; }
+  .sidebar { position: fixed; z-index: 40; inset: 0 auto 0 0; width: min(86vw, 320px); transform: translateX(-102%); transition: transform .22s ease; }
+  .app.nav-open .sidebar { transform: none; }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 30; background: var(--scrim); opacity: 0; pointer-events: none; transition: opacity .22s; }
+  .app.nav-open .scrim { opacity: 1; pointer-events: auto; }
+  .topbar .desk-title-logo { display: none; }
+}
+@media (min-width: 861px) { .topbar .logo-tile { display: none; } }
+@media (max-width: 560px) {
+  .col { padding: 0 16px; }
+  .composer-zone { padding-left: calc(10px + env(safe-area-inset-left)); padding-right: calc(10px + env(safe-area-inset-right)); }
+  .welcome-logo { width: 104px; height: 104px; margin-bottom: 20px; }
+  .suggest { grid-template-columns: 1fr; margin-top: 22px; gap: 8px; }
+  .suggest button { padding: 10px 14px; }
+  .welcome { padding-top: 20px; }
+  .msg.assistant { grid-template-columns: 24px minmax(0, 1fr); gap: 10px; }
+  .msg .mark { width: 24px; height: 24px; }
+  .msg.user .bubble { max-width: 92%; }
+  .md { font-size: 15.5px; }
+  .fineprint { display: none; }
+  dialog.dlg { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 18px 18px 0 0; border-bottom: 0; max-height: 88dvh; padding-bottom: env(safe-area-inset-bottom); }
+  .dlg-actions .btn { flex: 1; }
+}
+@media (max-height: 520px) { .welcome-logo, .suggest { display: none; } .welcome { padding: 12px 0; } }
+@media (hover: none) { .hist-more { opacity: 1; } }

@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "ADULTGPT",
+  "short_name": "ADULTGPT",
+  "description": "ADULTGPT — No Limits. Just Answers.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0809",
+  "theme_color": "#0c0809",
+  "categories": [
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
