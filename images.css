@@ -1,0 +1,40 @@
+/* ADULTGPT — image features. Uses the existing tokens only; loaded after glass.css. */
+
+/* Composer: tools row + strip */
+.composer-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.chip-icon { width: 30px; padding: 0; justify-content: center; }
+.chip-icon .i { width: 16px; height: 16px; }
+.search-chip:disabled { opacity: .45; }
+.search-chip:disabled:hover { background-color: transparent; }
+.composer-strip { display: flex; align-items: center; gap: 10px; padding: 2px 6px 8px 0; }
+.attach-thumb { width: 44px; height: 44px; flex: none; border-radius: 10px; object-fit: cover; border: 1px solid var(--line-soft); background: var(--raised); }
+.attach-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
+.attach-name { max-width: 100%; font-size: 12.5px; color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seg-sm { padding: 2px; }
+.seg-sm button { height: 26px; padding: 0 11px; font-size: 12.5px; white-space: nowrap; }
+.strip-remove { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--text-3); align-self: flex-start; }
+.strip-remove:hover { background: var(--hover); color: var(--text); }
+.strip-remove .i { width: 16px; height: 16px; }
+@media (max-width: 400px) {
+  #genChip[aria-checked="false"] { width: 30px; padding: 0; justify-content: center; }
+  #genChip[aria-checked="false"] .chip-label { display: none; }
+}
+
+/* Images inside the conversation */
+.ag-img { position: relative; margin: 0; overflow: hidden; border-radius: 14px; border: 1px solid var(--line-soft); background: var(--raised); width: min(100%, 420px); }
+.ag-img.has-ar { aspect-ratio: var(--ar); width: min(100%, 420px, calc(60dvh * var(--ar))); }
+.ag-img img { display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .18s; }
+.ag-img.is-loaded img { opacity: 1; }
+.ag-user-img { width: min(240px, 70%); margin-bottom: 6px; }
+.ag-user-img.has-ar { width: min(240px, 70%, calc(32dvh * var(--ar))); }
+.ag-img.is-gone { aspect-ratio: auto; width: min(100%, 320px); }
+.ag-img-note { display: flex; align-items: center; gap: 8px; padding: 14px 14px; font-size: 13px; color: var(--text-3); }
+.ag-img-note .i { width: 16px; height: 16px; }
+.msg.user .ag-img { align-self: flex-end; }
+
+/* Turnstile: invisible unless Cloudflare needs the person to interact */
+.ts-overlay { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--scrim); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s; }
+.ts-overlay.show { opacity: 1; visibility: visible; pointer-events: auto; }
+.ts-card { width: min(340px, calc(100vw - 32px)); padding: 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-menu); text-align: center; display: grid; gap: 12px; justify-items: center; }
+.ts-card p { margin: 0; color: var(--text-2); font-size: 14px; }
+.ts-slot { display: flex; justify-content: center; max-width: 100%; }
